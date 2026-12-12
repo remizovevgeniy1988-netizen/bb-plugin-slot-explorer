@@ -1,0 +1,39 @@
+{
+  "thread": "http://127.0.0.1:38886/projects/proj_5c84gsyd97/threads/thr_pc3uj3j4sd",
+  "observed": {
+    "initialBadges": [
+      "1",
+      "4",
+      "7",
+      "10",
+      "11",
+      "12",
+      "24"
+    ],
+    "14_directive": true,
+    "15_codeFence": true,
+    "13_timelineRow": true,
+    "16_messageActions": 6,
+    "9_menuAction": true,
+    "8_headerButton": true,
+    "18_form": true,
+    "19_infoRow": true,
+    "22_sidePanelTab": true,
+    "23_fileViewer": true,
+    "21_browserToolbar": "no browser tab in this session",
+    "finalBadges": [
+      "1",
+      "4",
+      "7",
+      "10",
+      "18",
+      "20",
+      "23",
+      "24"
+    ]
+  },
+  "errors": [
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className"
+  ],
+  "unexpectedErrors": []
+}
