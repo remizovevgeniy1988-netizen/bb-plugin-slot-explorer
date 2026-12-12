@@ -1,0 +1,192 @@
+{
+  "settings": "http://127.0.0.1:38886/plugins/slot-explorer/slot-explorer",
+  "toggles": 25,
+  "checkedAfterDisableAll": 0,
+  "steps": [
+    {
+      "n": 1,
+      "id": "sidebar-navigation",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 2,
+      "id": "nav-panel",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 3,
+      "id": "thread-row-status",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 4,
+      "id": "thread-row-metadata",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 5,
+      "id": "thread-list",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 6,
+      "id": "sidebar-footer",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 7,
+      "id": "thread-header-title",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 8,
+      "id": "thread-header",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 9,
+      "id": "thread-actions",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 10,
+      "id": "thread-header-row",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 11,
+      "id": "thread-context-card",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 12,
+      "id": "thread-rail",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 13,
+      "id": "timeline-renderers",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 14,
+      "id": "message-directives",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 15,
+      "id": "code-fence-renderers",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 16,
+      "id": "message-actions",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 17,
+      "id": "message-metadata",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 18,
+      "id": "pending-interaction",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 19,
+      "id": "thread-info",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 20,
+      "id": "code-renderers",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 21,
+      "id": "browser-toolbar",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 22,
+      "id": "thread-panel",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 23,
+      "id": "file-opener",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 24,
+      "id": "app-overlay",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    },
+    {
+      "n": 25,
+      "id": "content-scripts",
+      "checked": true,
+      "toggles": 25,
+      "newErrors": []
+    }
+  ],
+  "baselineErrors": [
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className",
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className",
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className",
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className",
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className",
+    "experimental_ThreadActionsMenu: `trigger` dropped the host's classes (select-none); merge props.className into your own className"
+  ],
+  "totalErrors": 6,
+  "failures": []
+}
