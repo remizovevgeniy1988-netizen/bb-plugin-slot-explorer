@@ -42,3 +42,12 @@ bb plugin install . --yes      # или bb plugin reload slot-explorer посл�
 остаётся видимым). Вернуть собственный провайдер bb можно в Settings → Appearance
 (`sidebar.threadListProvider`, `sidebar.navigationProvider`,
 `threadHeader.titleProvider` и др.).
+
+## Слот #21 (browser-toolbar)
+
+Слот #21 нельзя проверить в headless-сессии: он живёт на панели инструментов
+вкладки Browser, которую создаёт только интеграция bb с desktop-браузером.
+Такой вкладки здесь нет, поэтому `scripts/verify-context.cjs` честно пишет
+`no browser tab in this session`. Регистрация слота проверена юнит-тестом в
+`tests/slots.test.tsx` — как и регистрации остальных 24 слотов — поэтому
+§21 остаётся покрытым тестом, хотя живого прогона в этой среде нет.
