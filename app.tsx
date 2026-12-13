@@ -109,6 +109,125 @@ function NavigationSlot({ experimental_Original: Original }: ExperimentalSidebar
   );
 }
 
+/* 25 — A draggable boundary between sidebar navigation and the dialog list.
+   bb fixes the navigation scroller at 70svh, so the dialogs get the leftovers;
+   this content script lets the user move that line and remembers the height. */
+const NAV_SPLIT_KEY = "bb.plugin.slot-explorer.nav-split-height.v1";
+const NAV_SPLIT_MIN = 96;
+
+function NavSplitScript(context: PluginContentScriptContext) {
+  let handle: HTMLDivElement | null = null;
+  let drag: { y: number; height: number } | null = null;
+  let queued = false;
+
+  const storedHeight = (): number | null => {
+    try {
+      const raw = window.localStorage.getItem(NAV_SPLIT_KEY);
+      const value = raw === null ? NaN : Number(raw);
+      return Number.isFinite(value) && value >= NAV_SPLIT_MIN ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const findScroller = (): HTMLElement | null => {
+    const nav = document.querySelector("nav");
+    if (nav === null) return null;
+    return Array.from(nav.querySelectorAll("div")).find((element) =>
+      (element.getAttribute("class") ?? "").includes("max-h-[max(4rem"),
+    ) ?? null;
+  };
+
+  const removeHandle = () => {
+    handle?.remove();
+    handle = null;
+  };
+
+  const setHeight = (target: HTMLElement, height: number) => {
+    const limit = Math.max(NAV_SPLIT_MIN, Math.round(window.innerHeight - 160));
+    target.style.maxHeight = `${Math.max(NAV_SPLIT_MIN, Math.min(height, limit))}px`;
+  };
+
+  const sync = () => {
+    if (!isEnabled("sidebar-navigation")) {
+      removeHandle();
+      return;
+    }
+    const scroller = findScroller();
+    if (scroller === null) {
+      removeHandle();
+      return;
+    }
+    const height = storedHeight();
+    if (height !== null) setHeight(scroller, height);
+
+    const host = scroller.closest("nav") ?? scroller.parentElement ?? scroller;
+    if (handle !== null && handle.parentElement !== host) removeHandle();
+    if (handle !== null) return;
+
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    const divider = document.createElement("div");
+    divider.dataset.slotExplorerSplit = "nav-threads";
+    divider.title = "Drag to resize the navigation / dialogs boundary";
+    Object.assign(divider.style, {
+      position: "absolute",
+      left: "0",
+      right: "0",
+      bottom: "-4px",
+      height: "8px",
+      zIndex: "30",
+      cursor: "row-resize",
+      touchAction: "none",
+      background: "var(--sidebar-border)",
+    });
+    divider.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      drag = { y: event.clientY, height: scroller.getBoundingClientRect().height };
+      divider.setPointerCapture(event.pointerId);
+      divider.style.background = "var(--sidebar-ring)";
+    });
+    divider.addEventListener("pointermove", (event) => {
+      if (drag !== null) setHeight(scroller, drag.height + event.clientY - drag.y);
+    });
+    const end = () => {
+      if (drag === null) return;
+      drag = null;
+      divider.style.background = "var(--sidebar-border)";
+      try {
+        window.localStorage.setItem(
+          NAV_SPLIT_KEY,
+          String(Math.round(scroller.getBoundingClientRect().height)),
+        );
+      } catch {
+        /* private mode: keep the in-memory height */
+      }
+    };
+    divider.addEventListener("pointerup", end);
+    divider.addEventListener("pointercancel", end);
+    host.appendChild(divider);
+    handle = divider;
+  };
+
+  sync();
+  const observer = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      sync();
+    });
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  const unsubscribe = subscribeEnabled(sync);
+  const cleanup = () => {
+    observer.disconnect();
+    unsubscribe();
+    removeHandle();
+  };
+  context.signal.addEventListener("abort", cleanup, { once: true });
+  return cleanup;
+}
+
 /* 3 — Thread row status is set only from a content script. The metadata slot
    below publishes which threads are on screen. */
 function RowStatusScript(context: PluginContentScriptContext) {
@@ -462,6 +581,10 @@ function SlotsSettingsBody() {
         Exclusive slots (#1, #5, #7, #20, #23) delegate to bb&rsquo;s own renderer where one is
         supplied; their provider can still be changed under Settings → Appearance.
       </p>
+      <p className="text-xs text-muted-foreground">
+        Drag the line under the sidebar navigation to resize the dialogs list; the height is
+        saved locally.
+      </p>
     </div>
   );
 }
@@ -499,6 +622,7 @@ export default definePluginApp((app) => {
   });
 
   app.contentScripts.register({ id: "slot-3-row-status", mount: RowStatusScript });
+  app.contentScripts.register({ id: "slot-25-nav-split", mount: NavSplitScript });
 
   app.slots.experimental_threadRowMetadata({
     id: "slot-4-metadata",

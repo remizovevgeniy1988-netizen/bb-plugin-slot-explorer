@@ -56,6 +56,14 @@ replacements. A user can always restore bb's own provider under
 Settings → Appearance (`sidebar.threadListProvider`,
 `sidebar.navigationProvider`, `threadHeader.titleProvider`, etc.).
 
+## Resizable sidebar boundary
+
+Content script #25 also registers `slot-25-nav-split`: a drag handle at the
+bottom of the `sidebar-navigation` section. Dragging it sets an inline
+`max-height` on bb's navigation scroller and persists the height in
+`localStorage["bb.plugin.slot-explorer.nav-split-height.v1"]`. The handle is
+removed when slot #1 is disabled.
+
 ## Verification
 
 - `npm test` — `tests/slots.test.tsx` uses

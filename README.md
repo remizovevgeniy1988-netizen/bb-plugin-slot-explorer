@@ -51,3 +51,11 @@ bb plugin install . --yes      # или bb plugin reload slot-explorer посл�
 `no browser tab in this session`. Регистрация слота проверена юнит-тестом в
 `tests/slots.test.tsx` — как и регистрации остальных 24 слотов — поэтому
 §21 остаётся покрытым тестом, хотя живого прогона в этой среде нет.
+
+## Подвижная граница навигации и диалогов
+
+Content script #25 (`slot-25-nav-split`) добавляет линию под секцией
+`sidebar-navigation` в сайдбаре. Перетащите её вверх или вниз, чтобы изменить
+высоту навигации и списка диалогов; значение сохраняется в `localStorage`
+(`bb.plugin.slot-explorer.nav-split-height.v1`). Если выключить слот #1,
+линия исчезает.
