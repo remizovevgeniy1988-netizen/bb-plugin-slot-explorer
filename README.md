@@ -59,3 +59,7 @@ Content script #25 (`slot-25-nav-split`) добавляет линию под с
 высоту навигации и списка диалогов; значение сохраняется в `localStorage`
 (`bb.plugin.slot-explorer.nav-split-height.v1`). Если выключить слот #1,
 линия исчезает.
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE).
