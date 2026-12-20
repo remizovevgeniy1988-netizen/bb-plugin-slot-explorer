@@ -51,6 +51,11 @@ describe("Slot Explorer registrations", () => {
     }
   });
 
+  it("mounts the draggable navigation / dialogs divider", async () => {
+    const app = await loadApp();
+    expect(app.contentScripts.some((script) => script.id === "slot-25-nav-split")).toBe(true);
+  });
+
   it("registers a settings section and a full-page settings panel", async () => {
     const app = await loadApp();
     expect(app.settingsSections.some((section) => section.id === "slot-explorer-settings")).toBe(true);
